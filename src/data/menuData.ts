@@ -91,10 +91,15 @@ export const restaurantInfo: RestaurantInfo = {
   logo: '/images/logo/torino-logo.png',
   heroImage: '/images/hero/torino-hero.jpg',
   currency: 'RWF',
-  address: null,
-  phone: null,
+  address: 'Kigali,KG 178 ST',
+  phone: 'Tel: +250788400771',
   email: null,
-  openingHours: [],
+  openingHours: [
+    {
+      days: 'Everyday',
+      hours: '08:00 AM - 02:00 PM',
+    },
+  ],
   socialLinks: [],
   languages: [],
   defaultLanguage: 'en',

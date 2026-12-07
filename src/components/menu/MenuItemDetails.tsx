@@ -78,7 +78,7 @@ export function MenuItemDetails({
         onClick={(e) => e.stopPropagation()}
         className="relative flex max-h-[90svh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#131317] shadow-2xl sm:max-w-xl sm:rounded-3xl"
       >
-        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#1A1A20]">
+        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#0B0B0D]">
           <MenuImage
             src={item.image}
             alt={localized.name}

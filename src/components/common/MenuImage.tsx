@@ -7,6 +7,7 @@ interface MenuImageProps {
   className?: string
   loading?: 'lazy' | 'eager'
   fallbackLabel?: string
+  fit?: 'contain' | 'cover'
 }
 
 /**
@@ -19,6 +20,7 @@ export function MenuImage({
   className = '',
   loading = 'lazy',
   fallbackLabel,
+  fit = 'contain',
 }: MenuImageProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const hasValidSrc = Boolean(src && src !== failedSrc)
@@ -48,6 +50,8 @@ export function MenuImage({
     )
   }
 
+  const fitClass = fit === 'cover' ? 'object-cover' : 'object-contain'
+
   return (
     <img
       src={src ?? undefined}
@@ -55,7 +59,7 @@ export function MenuImage({
       loading={loading}
       decoding="async"
       onError={() => setFailedSrc(src ?? null)}
-      className={`h-full w-full object-cover ${className}`}
+      className={`h-full w-full ${fitClass} ${className}`}
     />
   )
 }

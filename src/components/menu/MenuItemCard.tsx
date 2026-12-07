@@ -32,7 +32,7 @@ export function MenuItemCard({
       onClick={() => onSelect(item)}
       className="group flex cursor-pointer flex-col overflow-hidden rounded-lg border border-white/[0.07] bg-[#111216] transition-all duration-200 hover:border-[#D8BA73]/45 hover:bg-[#16171D]"
     >
-      <div className="relative aspect-square w-full overflow-hidden bg-[#16171C]">
+      <div className="relative aspect-square w-full overflow-hidden bg-[#0B0B0D]">
         <MenuImage
           src={item.image}
           alt={localized.name}
