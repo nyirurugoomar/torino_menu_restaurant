@@ -16,6 +16,13 @@ export interface SocialLink {
   label?: string
 }
 
+export interface OpeningHourEntry {
+  days: string
+  hours?: string
+  dailyHours?: 'Weekdays',
+  weekendHours?: 'Weekends'
+}
+
 export interface RestaurantInfo {
   name: string
   tagline?: string | null
@@ -25,7 +32,7 @@ export interface RestaurantInfo {
   address?: string | null
   phone?: string | null
   email?: string | null
-  openingHours?: Array<{ days: string; hours: string }>
+  openingHours?: OpeningHourEntry[]
   socialLinks?: SocialLink[]
   /**
    * Populate only when translations are available.
@@ -96,8 +103,12 @@ export const restaurantInfo: RestaurantInfo = {
   email: null,
   openingHours: [
     {
-      days: 'Everyday',
-      hours: '08:00 AM - 02:00 PM',
+      days: 'Weekdays',
+      hours: '10:00 AM - 01:00 PM',
+    },
+    {
+      days: 'Weekend',
+      hours: '10:00 AM - 02:00 PM',
     },
   ],
   socialLinks: [],
@@ -178,7 +189,7 @@ export const menuCategories: MenuCategory[] = [
         name: 'Beef brochette',
         description: null,
         price: null,
-        image: '/images/menu/beef-brochette.jpg',
+        image: '/images/menu/beef-brochette.png',
         badge: null,
         preparationTime: null,
         ingredients: [],
@@ -427,7 +438,7 @@ export const menuCategories: MenuCategory[] = [
         name: 'Torino fegatto',
         description: null,
         price: null,
-        image: '/images/menu/torino-fegatto.jpg',
+        image: '/images/menu/torino-fegatto.png',
         badge: null,
         preparationTime: null,
         ingredients: [],
@@ -502,7 +513,7 @@ export const menuCategories: MenuCategory[] = [
         name: 'Torino Potatoes',
         description: null,
         price: null,
-        image: '/images/menu/torino-potatoes.jpg',
+        image: '/images/menu/torino-potatoes.png',
         badge: null,
         preparationTime: null,
         ingredients: [],

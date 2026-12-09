@@ -1,4 +1,4 @@
-import type { MenuCategory, MenuItem } from '../data/menuData'
+import type { MenuCategory, MenuItem, OpeningHourEntry } from '../data/menuData'
 
 /**
  * Formats an item price and currency cleanly.
@@ -62,4 +62,35 @@ export function getLocalizedItem(
     ingredients: translation?.ingredients ?? item.ingredients ?? [],
     dietaryInfo: translation?.dietaryInfo ?? item.dietaryInfo ?? [],
   }
+}
+
+/**
+ * Expands opening hour entries into display rows, supporting both a single
+ * `hours` value and separate `dailyHours` / `weekendHours` fields.
+ */
+export function getOpeningHourRows(
+  openingHours?: OpeningHourEntry[],
+): Array<{ label: string; hours: string }> {
+  if (!openingHours?.length) {
+    return []
+  }
+
+  return openingHours.flatMap((entry) => {
+    const rows: Array<{ label: string; hours: string }> = []
+
+    if (entry.hours) {
+      rows.push({ label: entry.days, hours: entry.hours })
+    }
+    if (entry.dailyHours) {
+      rows.push({
+        label: entry.weekendHours ? 'Weekdays' : entry.days,
+        hours: entry.dailyHours,
+      })
+    }
+    if (entry.weekendHours) {
+      rows.push({ label: 'Weekend', hours: entry.weekendHours })
+    }
+
+    return rows
+  })
 }

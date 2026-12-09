@@ -1,5 +1,6 @@
 import { Clock, Mail, MapPin, Phone, Utensils } from 'lucide-react'
 import type { RestaurantInfo } from '../../data/menuData'
+import { getOpeningHourRows } from '../../utils/menuHelpers'
 
 interface VisitViewProps {
   restaurant: RestaurantInfo
@@ -10,9 +11,8 @@ export function VisitView({ restaurant, onBackToMenu }: VisitViewProps) {
   const hasContactInfo = Boolean(
     restaurant.address || restaurant.phone || restaurant.email,
   )
-  const hasHours = Boolean(
-    restaurant.openingHours && restaurant.openingHours.length > 0,
-  )
+  const openingHourRows = getOpeningHourRows(restaurant.openingHours)
+  const hasHours = openingHourRows.length > 0
   const hasSocials = Boolean(
     restaurant.socialLinks && restaurant.socialLinks.length > 0,
   )
@@ -89,9 +89,9 @@ export function VisitView({ restaurant, onBackToMenu }: VisitViewProps) {
                   Opening Hours
                 </h3>
                 <ul className="space-y-2">
-                  {restaurant.openingHours?.map((entry) => (
+                  {openingHourRows.map((entry) => (
                     <li
-                      key={`${entry.days}-${entry.hours}`}
+                      key={`${entry.label}-${entry.hours}`}
                       className="flex items-center justify-between gap-4"
                     >
                       <span className="flex items-center gap-2.5">
@@ -99,7 +99,7 @@ export function VisitView({ restaurant, onBackToMenu }: VisitViewProps) {
                           className="h-4 w-4 text-[#D8BA73]/80"
                           aria-hidden="true"
                         />
-                        {entry.days}
+                        {entry.label}
                       </span>
                       <span className="font-medium text-[#F4F1EA]">
                         {entry.hours}
