@@ -104,11 +104,11 @@ export const restaurantInfo: RestaurantInfo = {
   openingHours: [
     {
       days: 'Weekdays',
-      hours: '10:00 AM - 01:00 PM',
+      hours: '10:00 AM - 01:00 AM',
     },
     {
       days: 'Weekend',
-      hours: '10:00 AM - 02:00 PM',
+      hours: '10:00 AM - 02:00 AM',
     },
   ],
   socialLinks: [],
